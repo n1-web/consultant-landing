@@ -7,7 +7,7 @@ export function Footer() {
             <span className="font-mono text-[10px] text-amber">SA</span>
           </div>
           <span className="text-xs text-white/30">
-            Независимый бизнес-консультант · Системный аналитик
+            Консультант · Системный аналитик
           </span>
         </div>
         <p className="text-xs text-white/20">

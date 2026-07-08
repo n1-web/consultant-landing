@@ -26,7 +26,7 @@ const cases: CaseStudy[] = [
   {
     id: "crm",
     title: "Разработка CRM-системы",
-    tag: "Декомпозиция стратегии",
+    tag: "От идеи до пошагового плана",
     problem: {
       quote:
         "«Разработать CRM с ИИ с нуля, чтобы автоматизировать весь отдел продаж»",
@@ -52,7 +52,7 @@ const cases: CaseStudy[] = [
   {
     id: "bus-factor",
     title: "Безопасное масштабирование ИТ-стартапа",
-    tag: "Аудит Bus-Factor",
+    tag: "Построение Базы Знаний",
     problem: {
       bullets: [
         "Архитектура и бэкенд — только в голове CTO и пары разработчиков",
@@ -213,8 +213,8 @@ export function CaseStudySection() {
       <div className="section-container">
         <SectionHeading
           overline="Примеры из практики"
-          title="Два кейса — два формата работы"
-          description="Декомпозиция стратегии и аудит Bus-Factor в реальных проектах."
+          title="Разбор кейсов"
+          description=""
         />
 
         <motion.div

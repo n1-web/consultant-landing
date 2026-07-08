@@ -39,21 +39,21 @@ export function HeroSection() {
               variants={fadeInUp}
               className="font-display text-4xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-[4rem]"
             >
-              Проектируем базу знаний{" "}
-              <span className="text-amber">и внедряем изменения</span>{" "}
-              с уважением к устоявшимся процессам.
+              Трансформация{" "}
+              <span className="text-amber">с уважением</span>{" "}
+              к людям и процессам
             </motion.h1>
 
             <motion.p
               variants={fadeInUp}
               className="max-w-xl text-base leading-relaxed text-white/60 sm:text-lg"
             >
-              Прямолинейный бизнес-анализ и декомпозиция сложных задач без воды,
-              абстрактных советов ИИ и долгосрочной зависимости от консультанта.
+              От идеи до пошагового плана: выстраиваю базу знаний и внедряю изменения 
+              для бизнеса с уважением к устоявшимся процессам и наработкам вашей команды.
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
-              <Button href={MAILTO_HREF}>Записаться на конфиденциальный разбор</Button>
+              <Button href={MAILTO_HREF}>Записаться на разбор проекта</Button>
               <Button href="#products" variant="secondary">
                 Услуги
               </Button>

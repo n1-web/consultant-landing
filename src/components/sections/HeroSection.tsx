@@ -39,9 +39,9 @@ export function HeroSection() {
               variants={fadeInUp}
               className="font-display text-4xl font-light leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-[4rem]"
             >
-              Трансформирую{" "}
-              <span className="text-amber">хаос</span>{" "}
-              в работающие системы.
+              Проектируем базу знаний{" "}
+              <span className="text-amber">и внедряем изменения</span>{" "}
+              с уважением к устоявшимся процессам.
             </motion.h1>
 
             <motion.p

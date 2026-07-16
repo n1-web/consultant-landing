@@ -5,8 +5,7 @@ export const CONSULTANT_TITLE = "Системный аналитик и бизн
 /** Путь к фото относительно public/, например "/photo.jpg". null — фото не показываем */
 export const CONSULTANT_PHOTO: string | null = null;
 
-export const CONFIDENTIALITY_NOTE =
-  "[NDA по умолчанию для всех проектов — замените на вашу практику]";
+export const CONFIDENTIALITY_NOTE = "NDA по умолчанию для всех проектов";
 
 export function getInitials(name: string): string {
   return name

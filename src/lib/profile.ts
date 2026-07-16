@@ -1,5 +1,5 @@
 /** Замените на реальные данные перед публикацией */
-export const CONSULTANT_NAME = "[Имя Фамилия]";
+export const CONSULTANT_NAME = "Наталья Смыкова";
 export const CONSULTANT_TITLE = "Системный аналитик и бизнес-консультант";
 
 /** Путь к фото относительно public/, например "/photo.jpg". null — фото не показываем */

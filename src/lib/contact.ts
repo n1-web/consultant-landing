@@ -1,5 +1,5 @@
 /** Замените на реальный e-mail перед публикацией */
-export const CONTACT_EMAIL = "ваша_почта@domain.com";
+export const CONTACT_EMAIL = "snc.sysconsult@gmail.com";
 export const CONTACT_SUBJECT = "Заявка на консультацию";
 
 export const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;

@@ -3,7 +3,9 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
+import { ContactInfo } from "@/components/ui/ContactInfo";
 import { MAILTO_HREF } from "@/lib/contact";
+import { CONSULTANT_NAME, CONSULTANT_TITLE, getInitials } from "@/lib/profile";
 
 const navLinks = [
   { href: "#products", label: "Услуги" },
@@ -13,6 +15,7 @@ const navLinks = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const initials = getInitials(CONSULTANT_NAME);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -29,16 +32,21 @@ export function Header() {
       }`}
     >
       <div className="section-container flex h-16 items-center justify-between sm:h-20">
-        <a href="#" className="group flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded border border-amber/30 bg-amber/5">
-            <span className="font-mono text-xs text-amber">SA</span>
+        <a href="#" className="group flex min-w-0 items-center gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-amber/30 bg-amber/5">
+            <span className="font-mono text-xs text-amber">{initials}</span>
           </div>
-          <span className="hidden text-sm font-medium tracking-wide text-white/80 sm:block">
-            Systems Analyst
-          </span>
+          <div className="hidden min-w-0 sm:block">
+            <span className="block truncate text-sm font-medium tracking-wide text-white/80">
+              {CONSULTANT_NAME}
+            </span>
+            <span className="block truncate text-xs text-white/40">
+              {CONSULTANT_TITLE}
+            </span>
+          </div>
         </a>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -48,6 +56,7 @@ export function Header() {
               {link.label}
             </a>
           ))}
+          <ContactInfo className="items-end" />
           <Button href={MAILTO_HREF} className="!px-5 !py-2.5 !text-xs">
             Записаться
           </Button>
@@ -88,6 +97,7 @@ export function Header() {
                 {link.label}
               </a>
             ))}
+            <ContactInfo />
             <Button href={MAILTO_HREF} className="mt-2 w-full">
               Записаться
             </Button>

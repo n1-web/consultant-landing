@@ -67,7 +67,7 @@ export function ProductsSection() {
     <AnimatedSection id="products" className="py-20 sm:py-28">
       <div className="section-container">
         <SectionHeading
-          overline="Продукты"
+          overline="Услуги"
           title="Три формата работы — один принцип: результат без зависимости"
         />
 

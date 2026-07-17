@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ContactInfo } from "@/components/ui/ContactInfo";
 import { KnowledgeGraph } from "@/components/decor/KnowledgeGraph";
 import { MAILTO_HREF } from "@/lib/contact";
-import { CONFIDENTIALITY_NOTE, CONSULTANT_PHOTO, CONSULTANT_NAME, CONSULTANT_TITLE } from "@/lib/profile";
+import { BRAND_NAME, BRAND_TAGLINE, CONFIDENTIALITY_NOTE, CONSULTANT_PHOTO } from "@/lib/profile";
 import { fadeInUp, staggerContainer } from "@/lib/motion";
 
 export function HeroSection() {
@@ -99,7 +99,7 @@ export function HeroSection() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={CONSULTANT_PHOTO}
-                  alt={`Фото ${CONSULTANT_NAME}, ${CONSULTANT_TITLE}`}
+                  alt={`${BRAND_NAME} — ${BRAND_TAGLINE}`}
                   className="aspect-[4/3] w-full rounded-xl object-cover"
                 />
               </div>

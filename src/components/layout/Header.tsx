@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/Button";
 import { ContactInfo } from "@/components/ui/ContactInfo";
 import { MAILTO_HREF } from "@/lib/contact";
-import { CONSULTANT_NAME, CONSULTANT_TITLE, getInitials } from "@/lib/profile";
+import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/profile";
 
 const navLinks = [
   { href: "#products", label: "Услуги" },
@@ -15,8 +15,6 @@ const navLinks = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const initials = getInitials(CONSULTANT_NAME);
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -33,15 +31,15 @@ export function Header() {
     >
       <div className="section-container flex h-16 items-center justify-between sm:h-20">
         <a href="#" className="group flex min-w-0 items-center gap-3">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-amber/30 bg-amber/5">
-            <span className="font-mono text-xs text-amber">{initials}</span>
+          <div className="flex h-8 shrink-0 items-center justify-center rounded border border-amber/30 bg-amber/5 px-1.5">
+            <span className="font-mono text-[10px] text-amber">{BRAND_NAME}</span>
           </div>
           <div className="hidden min-w-0 sm:block">
             <span className="block truncate text-sm font-medium tracking-wide text-white/80">
-              {CONSULTANT_NAME}
+              {BRAND_NAME}
             </span>
             <span className="block truncate text-xs text-white/40">
-              {CONSULTANT_TITLE}
+              {BRAND_TAGLINE}
             </span>
           </div>
         </a>

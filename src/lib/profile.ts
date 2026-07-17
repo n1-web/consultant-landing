@@ -1,19 +1,7 @@
-/** Замените на реальные данные перед публикацией */
-export const CONSULTANT_NAME = "Наталья Смыкова";
-export const CONSULTANT_TITLE = "Системный консультант";
+export const BRAND_NAME = "SNC";
+export const BRAND_TAGLINE = "Системный консалтинг";
 
 /** Путь к фото относительно public/, например "/photo.jpg". null — фото не показываем */
 export const CONSULTANT_PHOTO: string | null = null;
 
 export const CONFIDENTIALITY_NOTE = "NDA по умолчанию для всех проектов";
-
-export function getInitials(name: string): string {
-  return name
-    .replace(/[\[\]]/g, "")
-    .split(/\s+/)
-    .map((word) => word[0])
-    .filter(Boolean)
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}

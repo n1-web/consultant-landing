@@ -1,6 +1,6 @@
 /** Замените на реальные данные перед публикацией */
 export const CONSULTANT_NAME = "Наталья Смыкова";
-export const CONSULTANT_TITLE = "Системный аналитик и бизнес-консультант";
+export const CONSULTANT_TITLE = "Системный консультант";
 
 /** Путь к фото относительно public/, например "/photo.jpg". null — фото не показываем */
 export const CONSULTANT_PHOTO: string | null = null;

@@ -33,7 +33,7 @@ export function HeroSection() {
             <motion.div variants={fadeInUp}>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium tracking-widest text-white/50 uppercase backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber animate-pulse-slow" />
-                Бизнес-консалтинг · Системный анализ
+                Cистемный консалтинг · Внедрение изменений
               </span>
             </motion.div>
 

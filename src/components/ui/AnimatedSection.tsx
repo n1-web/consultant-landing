@@ -8,6 +8,7 @@ interface AnimatedSectionProps {
   className?: string;
   id?: string;
   delay?: number;
+  alt?: boolean;
 }
 
 export function AnimatedSection({
@@ -15,16 +16,17 @@ export function AnimatedSection({
   className = "",
   id,
   delay = 0,
+  alt = false,
 }: AnimatedSectionProps) {
   return (
     <motion.section
       id={id}
-      className={className}
-      initial={{ opacity: 0, y: 40 }}
+      className={`${alt ? "section-alt" : ""} ${className}`}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{
-        duration: 0.7,
+        duration: 0.35,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}

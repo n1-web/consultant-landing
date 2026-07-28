@@ -15,6 +15,7 @@ const navLinks = [
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -23,57 +24,59 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-white/10 bg-navy/80 backdrop-blur-xl"
+          ? "border-b border-white/[0.06] bg-navy/90 shadow-card backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
-      <div className="section-container flex h-16 items-center justify-between sm:h-20">
-        <a href="#" className="group flex min-w-0 items-center gap-3">
-          <div className="flex h-8 shrink-0 items-center justify-center rounded border border-amber/30 bg-amber/5 px-1.5">
-            <span className="font-mono text-[10px] text-amber">{BRAND_NAME}</span>
-          </div>
-          <div className="hidden min-w-0 sm:block">
-            <span className="block truncate text-sm font-medium tracking-wide text-white/80">
+      <div className="section-container flex h-16 items-center justify-between sm:h-[4.5rem]">
+        <a
+          href="#"
+          className="group flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+        >
+          <div className="flex h-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent-subtle px-2 transition-colors duration-250 group-hover:border-accent/40">
+            <span className="font-mono text-[10px] font-medium tracking-wide text-accent-light">
               {BRAND_NAME}
             </span>
-            <span className="block truncate text-xs text-white/40">
+          </div>
+          <div className="hidden min-w-0 sm:block">
+            <span className="block truncate text-sm font-semibold tracking-wide text-white/90">
+              {BRAND_NAME}
+            </span>
+            <span className="block truncate text-xs leading-relaxed text-white/45">
               {BRAND_TAGLINE}
             </span>
           </div>
         </a>
 
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-white/50 transition-colors hover:text-amber"
-            >
+            <a key={link.href} href={link.href} className="nav-link">
               {link.label}
             </a>
           ))}
           <ContactInfo className="items-end" />
-          <Button href={MAILTO_HREF} className="!px-5 !py-2.5 !text-xs">
+          <Button href={MAILTO_HREF} className="!px-6 !py-3 !text-xs">
             Записаться
           </Button>
         </nav>
 
         <button
           type="button"
-          className="flex flex-col gap-1.5 md:hidden"
+          className="flex flex-col gap-1.5 rounded-md p-2 md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Меню"
+          aria-expanded={menuOpen}
         >
           <span
-            className={`block h-px w-6 bg-white transition-transform ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`}
+            className={`block h-px w-6 bg-white/80 transition-transform duration-250 ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""}`}
           />
           <span
-            className={`block h-px w-6 bg-white transition-opacity ${menuOpen ? "opacity-0" : ""}`}
+            className={`block h-px w-6 bg-white/80 transition-opacity duration-250 ${menuOpen ? "opacity-0" : ""}`}
           />
           <span
-            className={`block h-px w-6 bg-white transition-transform ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`}
+            className={`block h-px w-6 bg-white/80 transition-transform duration-250 ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""}`}
           />
         </button>
       </div>
@@ -82,21 +85,22 @@ export function Header() {
         <motion.nav
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="border-b border-white/10 bg-navy/95 backdrop-blur-xl md:hidden"
+          transition={{ duration: 0.25 }}
+          className="border-b border-white/[0.06] bg-navy/95 backdrop-blur-md md:hidden"
         >
-          <div className="section-container flex flex-col gap-4 py-6">
+          <div className="section-container flex flex-col gap-5 py-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="text-sm text-white/60 transition-colors hover:text-amber"
+                className="nav-link py-1"
               >
                 {link.label}
               </a>
             ))}
             <ContactInfo />
-            <Button href={MAILTO_HREF} className="mt-2 w-full">
+            <Button href={MAILTO_HREF} className="mt-1 w-full">
               Записаться
             </Button>
           </div>

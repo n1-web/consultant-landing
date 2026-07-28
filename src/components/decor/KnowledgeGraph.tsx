@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 
+const ACCENT = "#5C6AC4";
+
 export function KnowledgeGraph() {
   const nodes = [
     { cx: 120, cy: 80, r: 4, delay: 0 },
@@ -15,20 +17,30 @@ export function KnowledgeGraph() {
   ];
 
   const edges = [
-    [0, 1], [1, 2], [0, 3], [1, 3], [1, 4], [2, 5], [3, 4], [3, 6], [4, 5], [4, 7], [5, 7],
+    [0, 1],
+    [1, 2],
+    [0, 3],
+    [1, 3],
+    [1, 4],
+    [2, 5],
+    [3, 4],
+    [3, 6],
+    [4, 5],
+    [4, 7],
+    [5, 7],
   ];
 
   return (
     <svg
       viewBox="0 0 600 340"
-      className="h-full w-full opacity-40"
+      className="h-full w-full opacity-50"
       aria-hidden="true"
     >
       <defs>
         <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#FFB200" stopOpacity="0.1" />
-          <stop offset="50%" stopColor="#FFB200" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#FFB200" stopOpacity="0.1" />
+          <stop offset="0%" stopColor={ACCENT} stopOpacity="0.08" />
+          <stop offset="50%" stopColor={ACCENT} stopOpacity="0.35" />
+          <stop offset="100%" stopColor={ACCENT} stopOpacity="0.08" />
         </linearGradient>
       </defs>
 
@@ -43,7 +55,7 @@ export function KnowledgeGraph() {
           strokeWidth="1"
           initial={{ pathLength: 0, opacity: 0 }}
           animate={{ pathLength: 1, opacity: 1 }}
-          transition={{ duration: 1.2, delay: i * 0.08, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: i * 0.06, ease: "easeOut" }}
         />
       ))}
 
@@ -53,20 +65,20 @@ export function KnowledgeGraph() {
             cx={node.cx}
             cy={node.cy}
             r={node.r * 3}
-            fill="#FFB200"
-            fillOpacity={0.05}
+            fill={ACCENT}
+            fillOpacity={0.06}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 0.6, delay: node.delay }}
+            transition={{ duration: 0.4, delay: node.delay }}
           />
           <motion.circle
             cx={node.cx}
             cy={node.cy}
             r={node.r}
-            fill="#FFB200"
+            fill={ACCENT}
             initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.8 }}
-            transition={{ duration: 0.5, delay: node.delay + 0.2 }}
+            animate={{ scale: 1, opacity: 0.75 }}
+            transition={{ duration: 0.35, delay: node.delay + 0.15 }}
           />
         </motion.g>
       ))}

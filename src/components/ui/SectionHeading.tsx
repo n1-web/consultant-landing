@@ -11,21 +11,22 @@ export function SectionHeading({
   description,
   align = "left",
 }: SectionHeadingProps) {
-  const alignClass = align === "center" ? "text-center items-center" : "text-left items-start";
+  const alignClass =
+    align === "center" ? "text-center items-center" : "text-left items-start";
 
   return (
-    <div className={`flex flex-col gap-4 ${alignClass}`}>
+    <div className={`flex max-w-3xl flex-col gap-5 ${alignClass}`}>
       {overline && (
-        <span className="text-xs font-medium uppercase tracking-[0.2em] text-amber">
+        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-light">
           {overline}
         </span>
       )}
       <div className={`accent-line ${align === "center" ? "mx-auto" : ""}`} />
-      <h2 className="font-display text-3xl font-light leading-tight text-white sm:text-4xl lg:text-[2.75rem]">
+      <h2 className="font-display text-3xl font-light leading-[1.15] tracking-tight text-white sm:text-4xl lg:text-[3rem]">
         {title}
       </h2>
       {description && (
-        <p className="max-w-2xl text-base leading-relaxed text-white/60 sm:text-lg">
+        <p className="prose-width text-base leading-[1.75] text-white/65 sm:text-lg">
           {description}
         </p>
       )}

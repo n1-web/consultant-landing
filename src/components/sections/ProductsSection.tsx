@@ -21,7 +21,7 @@ const products: Product[] = [
     title: "Превращаю идеи в реализуемые планы за 3 часа",
     description:
       "Вы приносите концепцию. Мы разбираем ее один на один. Вы уходите с реалистичным планом действий, без долгосрочной привязки к консультантам.",
-      steps: [
+    steps: [
       "Список первых шагов",
       "Оценка рисков",
       "Реалистичный бюджет",
@@ -33,7 +33,7 @@ const products: Product[] = [
     title: "Что произойдёт, если завтра уйдёт ваш ключевой сотрудник?",
     description:
       "Найдите критические зависимости до того, как они ударят по бизнесу.",
-      steps: [
+    steps: [
       "Выявляем скрытые точки отказа и слепые зоны в процессах",
       "Оцифровываем знания без саботажа и обесценивания труда команды",
       "Защищаем ключевых специалистов от работы «справочным бюро»",
@@ -64,7 +64,7 @@ const productNames = [
 
 export function ProductsSection() {
   return (
-    <AnimatedSection id="products" className="py-20 sm:py-28">
+    <AnimatedSection id="products" alt className="section-padding">
       <div className="section-container">
         <SectionHeading
           overline="Услуги"
@@ -76,44 +76,47 @@ export function ProductsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
-          className="mt-14 grid gap-6 lg:grid-cols-3"
+          className="mt-16 grid gap-8 lg:grid-cols-3"
         >
           {products.map((product, index) => (
             <motion.div key={index} variants={fadeInUp}>
-              <GlassCard hover className="group relative flex h-full flex-col p-7 sm:p-8">
-                <span className="absolute right-6 top-6 font-display text-5xl font-light text-white/[0.04] transition-colors group-hover:text-amber/10">
+              <GlassCard
+                hover
+                className="group relative flex h-full flex-col p-8 sm:p-9"
+              >
+                <span className="absolute right-7 top-7 font-display text-5xl font-light text-white/[0.03] transition-colors duration-300 group-hover:text-accent/10">
                   {product.accent}
                 </span>
 
-                <div className="mb-6 flex items-center gap-3">
-                  <div className="h-px flex-1 bg-gradient-to-r from-amber/60 to-transparent" />
-                  <span className="text-xs font-medium tracking-widest text-amber uppercase">
+                <div className="mb-7 flex items-center gap-3">
+                  <div className="h-px flex-1 bg-gradient-to-r from-accent/50 to-transparent" />
+                  <span className="text-[11px] font-semibold tracking-[0.15em] text-accent-light uppercase">
                     {productNames[index]}
                   </span>
                 </div>
 
                 {product.overline && (
-                  <p className="mb-3 text-xs leading-relaxed text-white/40">
+                  <p className="mb-4 text-xs leading-relaxed text-white/45">
                     {product.overline}
                   </p>
                 )}
 
-                <h3 className="mb-4 font-display text-xl font-light leading-snug text-white sm:text-2xl">
+                <h3 className="mb-5 font-display text-xl font-light leading-snug text-white sm:text-2xl">
                   {product.title}
                 </h3>
 
-                <p className="mb-6 flex-1 text-sm leading-relaxed text-white/55">
+                <p className="mb-8 flex-1 text-sm leading-[1.7] text-white/60">
                   {product.description}
                 </p>
 
                 {product.bullets && (
-                  <ul className="space-y-2.5 border-t border-white/10 pt-6">
+                  <ul className="space-y-3 border-t border-white/[0.06] pt-7">
                     {product.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm text-white/60"
+                        className="flex items-start gap-3 text-sm leading-relaxed text-white/60"
                       >
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-amber" />
+                        <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-accent/70" />
                         {bullet}
                       </li>
                     ))}
@@ -121,13 +124,13 @@ export function ProductsSection() {
                 )}
 
                 {product.steps && (
-                  <ol className="space-y-3 border-t border-white/10 pt-6">
+                  <ol className="space-y-3.5 border-t border-white/[0.06] pt-7">
                     {product.steps.map((step, stepIndex) => (
                       <li
                         key={step}
-                        className="flex items-start gap-3 text-sm text-white/60"
+                        className="flex items-start gap-3 text-sm leading-relaxed text-white/60"
                       >
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-amber/30 font-mono text-[10px] text-amber">
+                        <span className="step-marker-accent">
                           {stepIndex + 1}
                         </span>
                         {step}
